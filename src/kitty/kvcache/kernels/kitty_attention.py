@@ -151,7 +151,7 @@ def qk_kernel(
         mask_load_k_page = boost_mask[:, None] & (offs_pack >= 0)  # [D, PAGE_SIZE], bool
         x_uint8_high = tl.load(
             cache_base + K_OFF_HI
-            + boost_idx[:, None] * K_STRIDE_D
+            + boost_idx.to(tl.int32)[:, None] * K_STRIDE_D
             + offs_pack[None, :] * 1,
             mask=mask_load_k_page,
             other=0.0

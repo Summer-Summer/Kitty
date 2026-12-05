@@ -138,7 +138,7 @@ def quantize_pack_k_kernel(
     tl.store(
         cache_base + K_OFF_HI
         + offs_packed[:, None]
-        + dense_sparse_idx[None, :] * K_STRIDE_D,
+        + dense_sparse_idx.to(tl.int32)[None, :] * K_STRIDE_D,
         packed2,
         mask=mask
     )
